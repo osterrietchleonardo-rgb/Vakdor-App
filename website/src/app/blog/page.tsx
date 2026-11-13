@@ -4,7 +4,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ParticleField } from '@/components/effects/ParticleField';
 import { getPublishedPosts } from '@/lib/blog';
 import { BlogPostCard } from '@/components/blog/BlogPostCard';
-import { NewsletterSection } from '@/components/NewsletterSection';
+import { SuscripcionNewsletter } from '@/components/SuscripcionNewsletter';
 import type { Metadata } from 'next';
 import type { BlogPost } from '@/types/supabase';
 import { FALLBACK_POSTS } from '@/data/mockData';
@@ -60,7 +60,7 @@ export default async function BlogPage() {
 
                         {/* Newsletter CTA */}
                         <div className="mt-16">
-                            <NewsletterSection source="blog" />
+                            <SuscripcionNewsletter fuente="blog" />
                         </div>
                     </div>
                 </section>

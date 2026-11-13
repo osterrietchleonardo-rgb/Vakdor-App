@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CtaAgendarLink } from '@/components/CtaAgendarLink';
+import { SuscripcionNewsletter } from '@/components/SuscripcionNewsletter';
 import { getPostBySlug, getPublishedPosts } from '@/lib/blog';
 import { notFound } from 'next/navigation';
 import { Clock, User, ArrowLeft, Tag } from 'lucide-react';
@@ -157,6 +158,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                         )}
                     </article>
                 </div>
+                <SuscripcionNewsletter fuente="blog-articulo" />
             </main>
 
             {/* CTA Section */}
