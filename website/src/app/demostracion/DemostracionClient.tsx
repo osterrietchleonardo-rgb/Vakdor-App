@@ -76,8 +76,8 @@ export const DemostracionClient: React.FC<DemostracionClientProps> = ({ videoUrl
             <p className="text-xs text-slate-400">Si avanzás, lo dejamos andando en menos de 72 horas.</p>
           </div>
           <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-            <span className="text-[#B87333] font-bold text-sm block">✓ 20% OFF primer mes</span>
-            <p className="text-xs text-slate-400">Para quien agenda la charla desde esta página.</p>
+            <span className="text-[#B87333] font-bold text-sm block">✓ Garantía del primer mes</span>
+            <p className="text-xs text-slate-400">Si en 72 horas no está funcionando, el primer mes no lo pagás.</p>
           </div>
         </div>
 
@@ -162,9 +162,9 @@ export const DemostracionClient: React.FC<DemostracionClientProps> = ({ videoUrl
                 "El Onboarding guiado (Setup Done-For-You) se completa en menos de 72 horas. Nuestro equipo realiza la configuración integral sin que vos ni tus asesores tengan que realizar trabajo técnico.",
             },
             {
-              question: "¿Cómo funciona el beneficio del 20% OFF en el primer mes?",
+              question: "¿Qué pasa si en 72 horas no está funcionando?",
               answer:
-                "Si agendás la charla desde esta página y después decidís avanzar con PRISMA, tenés un 20% de descuento en tu primer mes de suscripción y prioridad en la cola de onboarding.",
+                "El primer mes no lo pagás. Vos nos das el acceso a Tokko y a WhatsApp, y nosotros hacemos todo lo demás para que en menos de 72 horas PRISMA esté funcionando en tu inmobiliaria.",
             },
             {
               question: "¿Qué pasa si mis asesores no quieren cargar datos manualmente?",

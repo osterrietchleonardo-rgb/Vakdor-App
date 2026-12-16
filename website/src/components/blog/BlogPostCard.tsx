@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Clock } from 'lucide-react';
 import type { BlogPost } from '@/types/supabase';
+import { tituloSinMarca } from '@/lib/blog';
 
 interface BlogPostCardProps {
     post: BlogPost;
@@ -38,7 +39,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
                     )}
                 </div>
                 <h2 className="text-lg font-bold text-[#F8FAFC] mb-2 group-hover:text-[#B87333] transition-colors line-clamp-2">
-                    {post.title}
+                    {tituloSinMarca(post.title)}
                 </h2>
                 <p className="text-sm text-[#94A3B8] mb-4 line-clamp-3">
                     {post.meta_description}

@@ -6,7 +6,7 @@ import { CheckCircle2, Zap, Shield, TrendingUp, Sparkles } from "lucide-react";
 import { NewsletterSection } from "@/components/NewsletterSection";
 
 export const metadata = {
-    title: "Sesión de Evaluación Ejecutiva | Vakdor PRISMA",
+    title: "Sesión de Evaluación Ejecutiva",
     description: "Agendá una sesión ejecutiva de 30 minutos para evaluar si tu inmobiliaria reúne las condiciones para implementar PRISMA y eliminar la dependencia operativa.",
     alternates: { canonical: '/call' },
 };

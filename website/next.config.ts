@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
     return [
       { source: '/inmobiliaria', destination: '/', permanent: true },
       { source: '/asesor-top', destination: '/', permanent: true },
+      // Artículo dado de baja el 12/12/2026 (fuera del tono de la marca; Google no lo mostraba).
+      // También sale del blog y del sitemap por RETIRADOS, en src/lib/blog.ts.
+      { source: '/blog/inteligencia-soberana-captacion-automatica-2026', destination: '/blog/como-automatizar-inmobiliaria', permanent: true },
     ];
   },
 };

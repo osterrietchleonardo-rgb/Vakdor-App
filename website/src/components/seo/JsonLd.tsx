@@ -9,8 +9,9 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
     return (
         <script
             type="application/ld+json"
-            // El contenido es propio (no viene del usuario), así que es seguro.
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+            // El contenido es propio (no viene del usuario). Igual se escapa "<": los títulos del blog
+            // vienen de la base, y un "</script>" adentro cerraría el bloque antes de tiempo.
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
         />
     );
 }

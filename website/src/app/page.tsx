@@ -39,7 +39,7 @@ export default function HomePage() {
     },
     {
       question: '¿Para qué inmobiliarias es PRISMA?',
-      answer: 'Para directores de inmobiliarias con 5 o más asesores que operan con Tokko Broker y quieren control real y trazable sobre su operación y su inversión en marketing.',
+      answer: 'Para directores de inmobiliarias con más de 30 asesores que operan con Tokko Broker y quieren control real y trazable sobre su operación y su inversión en marketing.',
     },
     {
       question: '¿La IA reemplaza a mis asesores?',
@@ -267,7 +267,7 @@ export default function HomePage() {
             <div className="kinetic-card rounded-2xl p-8 md:p-10 space-y-5">
               {[
                 'Diseñado para inmobiliarias que operan con CRM (Tokko Broker, CRM propio o sistemas del sector).',
-                'Equipos comerciales de 5 o más asesores.',
+                'Equipos comerciales de más de 30 asesores.',
                 'Directores que exigen trazabilidad real sobre su inversión en marketing.',
                 'Líderes dispuestos a cambiar excusas por datos duros.',
               ].map((item, index) => (

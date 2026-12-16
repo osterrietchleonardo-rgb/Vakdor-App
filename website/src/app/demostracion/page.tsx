@@ -6,12 +6,12 @@ import { NewsletterSection } from "@/components/NewsletterSection";
 import { DemostracionClient } from "./DemostracionClient";
 
 export const metadata = {
-  title: "Demostración Exclusiva: El Sistema Operativo PRISMA | Vakdor",
+  title: "Demostración Exclusiva: El Sistema Operativo PRISMA",
   description:
     "Mirá en 7 minutos PRISMA funcionando: super agentes que atienden, siguen y derivan cada consulta, con cada decisión a la vista. Conectado a Tokko Broker y a tu WhatsApp.",
   alternates: { canonical: "/demostracion" },
   openGraph: {
-    title: "Demostración Exclusiva: El Sistema Operativo PRISMA | Vakdor",
+    title: "Demostración Exclusiva: El Sistema Operativo PRISMA",
     description:
       "Descubrí cómo eliminar la dependencia operativa y darle trazabilidad matemática a tu inmobiliaria.",
     url: "https://vakdor.com/demostracion",

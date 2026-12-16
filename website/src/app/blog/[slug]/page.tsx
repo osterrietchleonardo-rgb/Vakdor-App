@@ -3,7 +3,8 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CtaAgendarLink } from '@/components/CtaAgendarLink';
 import { SuscripcionNewsletter } from '@/components/SuscripcionNewsletter';
-import { getPostBySlug, getPublishedPosts } from '@/lib/blog';
+import { getPostBySlug, getPublishedPosts, tituloSinMarca, AUTOR_DEL_BLOG } from '@/lib/blog';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { notFound } from 'next/navigation';
 import { Clock, User, ArrowLeft, Tag } from 'lucide-react';
 import Link from 'next/link';
@@ -36,15 +37,20 @@ export async function generateMetadata({ params }: PostPageProps) {
     const { slug } = await params;
     const post = await getPostBySlug(slug);
     if (!post) return { title: 'Post no encontrado' };
+    const titulo = tituloSinMarca(post.title);
 
     return {
-        title: post.title,
+        title: titulo,
         description: post.meta_description,
+        authors: [{ name: AUTOR_DEL_BLOG.nombre, url: AUTOR_DEL_BLOG.pagina }],
         alternates: { canonical: `/blog/${slug}` },
         openGraph: {
-            title: post.title,
+            title: titulo,
             description: post.meta_description,
             type: 'article',
+            publishedTime: post.published_at ?? undefined,
+            modifiedTime: post.updated_at ?? undefined,
+            authors: [AUTOR_DEL_BLOG.nombre],
             images: post.featured_image_url ? [post.featured_image_url] : [],
         },
     };
@@ -58,11 +64,39 @@ export default async function BlogPostPage({ params }: PostPageProps) {
         notFound();
     }
 
-    // Convert Markdown to HTML
-    const htmlContent = await marked(post.content);
+    const titulo = tituloSinMarca(post.title);
+
+    // Convert Markdown to HTML. El título grande de la página ya es el único h1: si el texto
+    // trae los suyos (tres artículos empiezan con uno), bajan un nivel.
+    const htmlContent = await marked(post.content.replace(/^# /gm, '## '));
+
+    // La ficha del artículo para Google y las IA (schema.org/BlogPosting).
+    const base = 'https://www.vakdor.com';
+    const articulo = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: titulo,
+        description: post.meta_description ?? undefined,
+        image: [post.featured_image_url ? new URL(post.featured_image_url, base).toString() : `${base}/logo.png`],
+        datePublished: post.published_at ?? undefined,
+        dateModified: post.updated_at ?? post.published_at ?? undefined,
+        mainEntityOfPage: `${base}/blog/${post.slug}`,
+        author: {
+            '@type': 'Person',
+            name: AUTOR_DEL_BLOG.nombre,
+            url: `${base}${AUTOR_DEL_BLOG.pagina}`,
+            sameAs: AUTOR_DEL_BLOG.perfiles,
+        },
+        publisher: {
+            '@type': 'Organization',
+            name: 'Vakdor',
+            logo: { '@type': 'ImageObject', url: `${base}/logo.png` },
+        },
+    };
 
     return (
         <div className="min-h-screen flex flex-col bg-[#020617]">
+            <JsonLd data={articulo} />
             <Header />
 
             <main className="flex-1 pt-24 pb-16">
@@ -88,7 +122,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                             </div>
 
                             <h1 className="text-3xl md:text-5xl font-black text-[#F8FAFC] leading-tight mb-6">
-                                {post.title}
+                                {titulo}
                             </h1>
 
                             <div className="flex items-center gap-4 py-6 border-y border-[#1E293B] mb-8">
@@ -96,7 +130,9 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                                     <User size={24} />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-bold text-[#F8FAFC]">{post.author}</p>
+                                    <Link href={AUTOR_DEL_BLOG.pagina} rel="author" className="text-sm font-bold text-[#F8FAFC] hover:text-[#B87333] transition-colors">
+                                        {AUTOR_DEL_BLOG.nombre}
+                                    </Link>
                                     <p className="text-xs text-[#94A3B8]">
                                         {new Date(post.published_at!).toLocaleDateString('es-AR', {
                                             day: 'numeric',
@@ -113,7 +149,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                             <div className="aspect-video w-full rounded-2xl overflow-hidden mb-12 border border-[#1E293B]">
                                 <img
                                     src={post.featured_image_url}
-                                    alt={post.title}
+                                    alt={titulo}
                                     className="w-full h-full object-cover"
                                 />
                             </div>
